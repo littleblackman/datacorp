@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr" data-etape="1">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Dashboard Data Corp - Serious Game en Analyse de Données et Gestion de Crise</title>
+    <meta name="description" content="Participez à une enquête immersive chez Data Corp pour améliorer vos compétences en analyse de données, gestion de crise et stratégie de communication. Un serious game éducatif conçu pour les étudiants en MCO et NDRC.">
+    <meta name="author" content="Sandy Razafitrimo">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://littleblackman.github.io/datacorp/">
+    <meta property="og:title" content="Investigation Data Corp - Serious Game en Analyse de Données et Gestion de Crise">
+    <meta property="og:description" content="Découvrez un serious game éducatif où vous menez une enquête pour améliorer vos compétences en data et communication de crise.">
+    <meta property="og:image" content="https://littleblackman.github.io/datacorp/public/assets/img/datacorp.webp">
+    <meta property="og:site_name" content="Data Corp - ETSIK">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://littleblackman.github.io/datacorp/">
+    <meta property="twitter:title" content="Investigation Data Corp - Serious Game en Analyse de Données et Gestion de Crise">
+    <meta property="twitter:description" content="Participez à une enquête immersive pour développer vos compétences en analyse de données et en stratégie de communication.">
+    <meta property="twitter:image" content="https://littleblackman.github.io/datacorp/public/assets/img/datacorp.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://etsik.com/wp-content/uploads/2023/05/cropped-Logo_ETSIK_noir_simple_2-192x192.png" sizes="192x192" />
+
+    <!-- Author's LinkedIn Profile -->
+    <link rel="author" href="https://www.linkedin.com/in/sandyrazafitrimo/" title="Sandy Razafitrimo on LinkedIn">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+
+    <script src="public/assets/js/jeu.js"></script>
+</head>
+<body>
+<!-- Barre de navigation -->
+<nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="index.html">
+            <strong>DataCorp</strong>
+        </a>
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasic">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+
+    <div id="navbarBasic" class="navbar-menu">
+        <div class="navbar-start">
+            <a class="navbar-item" href="index.html">
+                Accueil
+            </a>
+            <a class="navbar-item" href="dashboard.html">
+                Dashboard
+            </a>
+
+            <!-- Menu déroulant pour Étapes -->
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a class="navbar-link">
+                    Étapes
+                </a>
+                <div class="navbar-dropdown">
+                    <a class="navbar-item" href="etape1.html">
+                        1 Identification des suspects
+                    </a>
+                    <a class="navbar-item" href="etape2.html">
+                        2 Réduction des suspects
+                    </a>
+                    <a class="navbar-item" href="etape3.html">
+                        3 Détermination du coupable
+                    </a>
+                </div>
+            </div>
+
+
+
+            <!-- add logout -->
+            <a class="navbar-item" href="insert-code.html">
+                Entrer un code
+            </a>
+
+            <!-- add logout -->
+            <a class="navbar-item" style="margin-left: 50px; color: lightcoral" href="insert-code.html" data-reset>
+                Reset
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Menu burger
+    document.addEventListener('DOMContentLoaded', () => {
+        const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+        $navbarBurgers.forEach(el => {
+            el.addEventListener('click', () => {
+                const target = el.dataset.target;
+                const $target = document.getElementById(target);
+                el.classList.toggle('is-active');
+                $target.classList.toggle('is-active');
+            });
+        });
+    });
+</script>
+<!-- Modal de Connexion / Identification de l'équipe -->
+<div class="modal" id="loginModal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">Identification de l'Équipe</p>
+            <button class="delete" aria-label="close" onclick="closeModal()"></button>
+        </header>
+        <section class="modal-card-body">
+            <!-- Champs d'Identification de l'équipe -->
+            <div class="field">
+                <label class="label">Nom de l'équipe</label>
+                <div class="control">
+                    <input class="input" type="text" id="teamName" placeholder="Nom de l'équipe">
+                </div>
+            </div>
+            <div class="field">
+                <label class="label">Membres de l'équipe</label>
+                <div class="control">
+                    <input class="input" type="text" id="teamMembers" placeholder="Noms des membres (séparés par des virgules)">
+                </div>
+            </div>
+            <div class="field">
+                <label class="label">Nom de la session</label>
+                <div class="control">
+                    <input class="input" type="text" id="sessionName" placeholder="Nom de la session">
+                </div>
+            </div>
+        </section>
+        <footer class="modal-card-foot">
+            <button class="button is-success" onclick="registerTeam()">Enregistrer l'équipe</button>
+            <button class="button" onclick="closeModal()">Annuler</button>
+        </footer>
+    </div>
+</div>
+<section class="section">
+    <div class="container">
+        <!-- Titre de la page et description -->
+        <div class="content">
+            <h1 class="title is-3">1 Identification des suspects</h1>
+            <p class="subtitle is-5">Analysez les données pour identifier les suspects principaux du meurtre du PDG.</p>
+        </div>
+
+        <!-- La Mission -->
+        <div class="box">
+            <h2 class="title is-4">Mission</h2>
+            <p>Votre première mission est de réduire la liste des <strong>10 employés</strong> présents dans l’entreprise au moment du crime à <strong>3 suspects principaux</strong> en analysant les données disponibles :</p>
+            <ul>
+                <li><strong>Identifier les motifs potentiels</strong> – Repérez les relations et tensions qui auraient pu conduire au meurtre, en analysant les échanges d’e-mails et les transactions financières.</li>
+                <li><strong>Éliminer les suspects sans mobile ou avec un alibi</strong> – Utilisez les informations disponibles pour écarter les employés ayant un emploi du temps ou des actions prouvant leur innocence.</li>
+            </ul>
+        </div>
+
+        <!-- Instructions -->
+        <div class="box">
+            <h2 class="title is-4">Instructions</h2>
+            <p>Pour atteindre votre objectif, voici quelques techniques et sources à analyser :</p>
+            <ul>
+                <li><strong>Analyse des e-mails :</strong> Recherchez des mots-clés pour identifier les conflits.</li>
+                <li><strong>Transactions financières :</strong> Utilisez des tableaux croisés dynamiques pour détecter des mouvements suspects pouvant signaler un mobile financier.</li>
+                <li><strong>Fichier RH :</strong> Parcourez les fichers RH pour comprendre les relations entre chaque personne.</li>
+            </ul>
+        </div>
+
+        <!-- Sources / Indices -->
+        <div class="box">
+            <h2 class="title is-4">Sources</h2>
+            <p>Les fichiers suivants sont à votre disposition pour l’enquête</p>
+            <ul>
+                <li><a href="site-presentation.html" target="_blank">Site officiel de DataCorp (lien url)</a></li>
+
+                                    <li data-si="siteVu" hidden><a href="public/assets/data/boite_emails_de_Leon_Ksum.xlsx" target="_blank">E-mails internes de Data Corp (Excel)</a></li>
+                    <li data-si="siteVu" hidden><a href="public/assets/data/fiches_du_personnel.pdf" target="_blank">Rapport d'enquête préliminaire sur le personnel DataCorp (PDF)</a></li>
+                            </ul>
+        </div>
+    </div>
+</section>
+<footer class="footer">
+    <div class="content has-text-centered">
+        <p>&copy; 2024 <a href="https://etsik.com" target="_blank">etsik</a> -
+            Investigation Data Corp | Serious Game Éducatif | Tous droits réservés.
+            <a href="https://www.linkedin.com/in/sandyrazafitrimo/" target="_blank">Sandy Razafitrimo</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>

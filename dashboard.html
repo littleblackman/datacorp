@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr" data-etape="1">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Dashboard Data Corp - Serious Game en Analyse de Données et Gestion de Crise</title>
+    <meta name="description" content="Participez à une enquête immersive chez Data Corp pour améliorer vos compétences en analyse de données, gestion de crise et stratégie de communication. Un serious game éducatif conçu pour les étudiants en MCO et NDRC.">
+    <meta name="author" content="Sandy Razafitrimo">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://littleblackman.github.io/datacorp/">
+    <meta property="og:title" content="Investigation Data Corp - Serious Game en Analyse de Données et Gestion de Crise">
+    <meta property="og:description" content="Découvrez un serious game éducatif où vous menez une enquête pour améliorer vos compétences en data et communication de crise.">
+    <meta property="og:image" content="https://littleblackman.github.io/datacorp/public/assets/img/datacorp.webp">
+    <meta property="og:site_name" content="Data Corp - ETSIK">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://littleblackman.github.io/datacorp/">
+    <meta property="twitter:title" content="Investigation Data Corp - Serious Game en Analyse de Données et Gestion de Crise">
+    <meta property="twitter:description" content="Participez à une enquête immersive pour développer vos compétences en analyse de données et en stratégie de communication.">
+    <meta property="twitter:image" content="https://littleblackman.github.io/datacorp/public/assets/img/datacorp.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://etsik.com/wp-content/uploads/2023/05/cropped-Logo_ETSIK_noir_simple_2-192x192.png" sizes="192x192" />
+
+    <!-- Author's LinkedIn Profile -->
+    <link rel="author" href="https://www.linkedin.com/in/sandyrazafitrimo/" title="Sandy Razafitrimo on LinkedIn">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+
+    <script src="public/assets/js/jeu.js"></script>
+</head>
+<body>
+<!-- Barre de navigation -->
+<nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="index.html">
+            <strong>DataCorp</strong>
+        </a>
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasic">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+
+    <div id="navbarBasic" class="navbar-menu">
+        <div class="navbar-start">
+            <a class="navbar-item" href="index.html">
+                Accueil
+            </a>
+            <a class="navbar-item" href="dashboard.html">
+                Dashboard
+            </a>
+
+            <!-- Menu déroulant pour Étapes -->
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a class="navbar-link">
+                    Étapes
+                </a>
+                <div class="navbar-dropdown">
+                    <a class="navbar-item" href="etape1.html">
+                        1 Identification des suspects
+                    </a>
+                    <a class="navbar-item" href="etape2.html">
+                        2 Réduction des suspects
+                    </a>
+                    <a class="navbar-item" href="etape3.html">
+                        3 Détermination du coupable
+                    </a>
+                </div>
+            </div>
+
+
+
+            <!-- add logout -->
+            <a class="navbar-item" href="insert-code.html">
+                Entrer un code
+            </a>
+
+            <!-- add logout -->
+            <a class="navbar-item" style="margin-left: 50px; color: lightcoral" href="insert-code.html" data-reset>
+                Reset
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Menu burger
+    document.addEventListener('DOMContentLoaded', () => {
+        const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+        $navbarBurgers.forEach(el => {
+            el.addEventListener('click', () => {
+                const target = el.dataset.target;
+                const $target = document.getElementById(target);
+                el.classList.toggle('is-active');
+                $target.classList.toggle('is-active');
+            });
+        });
+    });
+</script>
+
+<section class="section">
+    <div class="container">
+
+        <!-- Vidéo Breaking News -->
+
+        <div style="position: relative; overflow: hidden; aspect-ratio: 1920/1080"><iframe src="https://share.synthesia.io/embeds/videos/bb2e6639-4b9d-4f94-acf6-c554b1574c28" loading="lazy" title="Synthesia video player - Mission: Infiltrate Data Corp" allowfullscreen allow="encrypted-media; fullscreen;" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0; margin: 0; overflow:hidden;"></iframe></div>
+        <br/>
+
+        <!-- Introduction -->
+        <div class="content">
+            <h2 class="title is-4">Introduction</h2>
+            <p>Vous êtes un enquêteur de haut niveau au sein de l’<strong>Agence Européenne d’Investigation Criminelle (AEIC)</strong>, une organisation spécialisée dans les enquêtes financières et criminelles transnationales. Votre mission : élucider la mort suspecte du PDG de Data Corp, une entreprise technologique influente basée en Europe, récemment secouée par des scandales qui ont capté l’attention des médias.</p>
+        </div>
+
+        <!-- Contexte -->
+        <div class="content">
+            <h2 class="title is-4">Contexte</h2>
+            <p>Il y a quelques heures, les médias ont révélé le décès brutal du PDG de Data Corp, Léon Ksum. Les premières analyses des enquêteurs concluent à un assassinat par empoisonnement, bien que les autorités n'aient encore arrêté aucun suspect. Data Corp, autrefois leader dans son secteur, faisait face à une crise sévère avec des plaintes croissantes depuis avril 2024 concernant :</p>
+            <ul>
+                <li><strong>Produits de qualité en baisse</strong> – Des plaintes de clients signalent des pannes fréquentes et une durabilité réduite.</li>
+                <li><strong>Service client dégradé</strong> – Réponses automatisées et délais de traitement excessifs, ce qui a suscité une forte insatisfaction.</li>
+                <li><strong>Allégations de fraude financière</strong> – Des mouvements financiers suspects observés dans les rapports ont exacerbé une crise de confiance.</li>
+            </ul>
+            <p>Ce contexte tendu semble lié à la pression intense sur la direction de l'entreprise, et les autorités soupçonnent que Léon Ksum aurait pu découvrir un élément compromettant qui a conduit à son assassinat.</p>
+            <p>Les enquêteurs ont révélé que le PDG est décédé aux alentours de <strong>12h00</strong>, mais l'heure exacte d'exposition au poison et le moment de son ingestion restent à confirmer. Selon les experts, le poison utilisé met environ deux heures pour agir, avec une marge d'erreur de 30 à 60 minutes. Seules les personnes présentes dans les locaux autour de cette période sont donc considérées comme des suspects.</p>
+
+
+        </div>
+
+        <!-- Objectif -->
+        <div class="content">
+            <h2 class="title is-4">Objectif</h2>
+            <p>Vous avez <strong>3 heures</strong> pour reconstituer les événements qui ont mené à la mort du PDG et identifier les responsables. Si vous échouez, l’accès aux bases de données confidentielles sera bloqué, et des informations cruciales risquent de disparaître, rendant l’affaire sans réponse. Vous disposez d’un accès temporaire aux bases de données internes de Data Corp, incluant des dossiers financiers, des communications privées et des rapports sur la réputation de la société.</p>
+        </div>
+
+
+        <!-- Les étapes avec statut -->
+        <section class="section">
+            <h2 class="title">Votre progression</h2>
+            <div class="columns is-multiline">
+                <!-- Étape 1 -->
+                <div class="column is-one-third">
+                    <div class="box">
+                        <h3 class="title is-4">Identification des suspects</h3>
+                        <p class="subtitle is-6">Statut :
+                                                                                    <span id="status-etape-1">à faire</span>
+                        </p>
+                        <a href="etape1.html" class="button is-link is-warning" data-bouton="1">Accéder à l'étape 1</a>
+                    </div>
+                </div>
+
+                <!-- Étape 2 -->
+                <div class="column is-one-third">
+                    <div class="box">
+                        <h3 class="title is-4">Réduction des suspects</h3>
+                        <p class="subtitle is-6">Statut :
+                                                                                    <span id="status-etape-2">à faire</span>
+                        </p>
+                        <a href="etape2.html" class="button is-link is-warning" data-bouton="2">Accéder à l'étape 2</a>
+                    </div>
+                </div>
+
+                <!-- Étape 3 -->
+                <div class="column is-one-third">
+                    <div class="box">
+                        <h3 class="title is-4">Détermination du coupable</h3>
+                        <p class="subtitle is-6">Statut :
+                                                                                    <span id="status-etape-3">à faire</span>
+                        </p>
+                        <a href="etape3.html" class="button is-link is-warning" data-bouton="3">Accéder à l'étape 3</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+                    <section class="section" data-si="formateur" hidden>
+                <div class="buttons">
+                    <a href="public/assets/data/DATACORP_INVESTIGATION_Instructions_formateurs.pdf" target="_blank"  class="button is-primary">Guide et solutions formateur</a>
+                </div>
+            </section>
+
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="content has-text-centered">
+        <p>&copy; 2024 <a href="https://etsik.com" target="_blank">etsik</a> -
+            Investigation Data Corp | Serious Game Éducatif | Tous droits réservés.
+            <a href="https://www.linkedin.com/in/sandyrazafitrimo/" target="_blank">Sandy Razafitrimo</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>

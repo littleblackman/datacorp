@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Dashboard Data Corp - Serious Game en Analyse de Données et Gestion de Crise</title>
+    <meta name="description" content="Participez à une enquête immersive chez Data Corp pour améliorer vos compétences en analyse de données, gestion de crise et stratégie de communication. Un serious game éducatif conçu pour les étudiants en MCO et NDRC.">
+    <meta name="author" content="Sandy Razafitrimo">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://littleblackman.github.io/datacorp/">
+    <meta property="og:title" content="Investigation Data Corp - Serious Game en Analyse de Données et Gestion de Crise">
+    <meta property="og:description" content="Découvrez un serious game éducatif où vous menez une enquête pour améliorer vos compétences en data et communication de crise.">
+    <meta property="og:image" content="https://littleblackman.github.io/datacorp/public/assets/img/datacorp.webp">
+    <meta property="og:site_name" content="Data Corp - ETSIK">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://littleblackman.github.io/datacorp/">
+    <meta property="twitter:title" content="Investigation Data Corp - Serious Game en Analyse de Données et Gestion de Crise">
+    <meta property="twitter:description" content="Participez à une enquête immersive pour développer vos compétences en analyse de données et en stratégie de communication.">
+    <meta property="twitter:image" content="https://littleblackman.github.io/datacorp/public/assets/img/datacorp.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://etsik.com/wp-content/uploads/2023/05/cropped-Logo_ETSIK_noir_simple_2-192x192.png" sizes="192x192" />
+
+    <!-- Author's LinkedIn Profile -->
+    <link rel="author" href="https://www.linkedin.com/in/sandyrazafitrimo/" title="Sandy Razafitrimo on LinkedIn">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+
+    <script src="public/assets/js/jeu.js"></script>
+</head>
+<body>
+<!-- Barre de navigation -->
+<nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="index.html">
+            <strong>DataCorp</strong>
+        </a>
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasic">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+
+    <div id="navbarBasic" class="navbar-menu">
+        <div class="navbar-start">
+            <a class="navbar-item" href="index.html">
+                Accueil
+            </a>
+            <a class="navbar-item" href="dashboard.html">
+                Dashboard
+            </a>
+
+            <!-- Menu déroulant pour Étapes -->
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a class="navbar-link">
+                    Étapes
+                </a>
+                <div class="navbar-dropdown">
+                    <a class="navbar-item" href="etape1.html">
+                        1 Identification des suspects
+                    </a>
+                    <a class="navbar-item" href="etape2.html">
+                        2 Réduction des suspects
+                    </a>
+                    <a class="navbar-item" href="etape3.html">
+                        3 Détermination du coupable
+                    </a>
+                </div>
+            </div>
+
+
+
+            <!-- add logout -->
+            <a class="navbar-item" href="insert-code.html">
+                Entrer un code
+            </a>
+
+            <!-- add logout -->
+            <a class="navbar-item" style="margin-left: 50px; color: lightcoral" href="insert-code.html" data-reset>
+                Reset
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Menu burger
+    document.addEventListener('DOMContentLoaded', () => {
+        const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+        $navbarBurgers.forEach(el => {
+            el.addEventListener('click', () => {
+                const target = el.dataset.target;
+                const $target = document.getElementById(target);
+                el.classList.toggle('is-active');
+                $target.classList.toggle('is-active');
+            });
+        });
+    });
+</script>
+
+<section class="section">
+    <div class="container">
+        <div class="content">
+            <h2 class="title is-4">Introduction</h2>
+            <p>Veuillez entrer les codes de chaque étape pour accéder aux informations.</p>
+
+            <form id="codes" class="code-form">
+
+
+                    <div class="field" data-code="1">
+                        <label class="label" for="code_etape1">Code Étape 1</label>
+                        <div class="control">
+                            <input type="text" id="code_etape1" name="code_etape1" class="input" placeholder="Entrez le code pour l'étape 1" >
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="field" data-code="2">
+                        <label class="label" for="code_etape2">Code Étape 2</label>
+                        <div class="control">
+                            <input type="text" id="code_etape2" name="code_etape2" class="input" placeholder="Entrez le code pour l'étape 2" >
+                        </div>
+                    </div>
+
+
+
+                    <div class="field" data-code="3">
+                        <label class="label" for="code_etape3">Code Étape 3</label>
+                        <div class="control">
+                            <input type="text" id="code_etape3" name="code_etape3" class="input" placeholder="Entrez le code pour l'étape 3" >
+                        </div>
+                    </div>
+
+
+                <br/><br/>
+
+                <div class="field">
+
+                    <label class="label" for="code_formateur">Code Formateur</label>
+                    <div class="control">
+                        <input type="text" id="code_formateur" name="code_formateur" class="input" placeholder="Entrez le code formateur" >
+                    </div>
+                </div>
+
+                <br/><br/>
+
+                <div class="field">
+                    <div class="control">
+                        <p id="code-erreur" class="help is-danger" role="alert" hidden>Code incorrect.</p>
+                        <button type="submit" class="button is-primary">Valider</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="content has-text-centered">
+        <p>&copy; 2024 <a href="https://etsik.com" target="_blank">etsik</a> -
+            Investigation Data Corp | Serious Game Éducatif | Tous droits réservés.
+            <a href="https://www.linkedin.com/in/sandyrazafitrimo/" target="_blank">Sandy Razafitrimo</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>

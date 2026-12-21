@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Corp - Innovation et Technologies d'Avenir</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .hero.is-dark {
+            background: linear-gradient(120deg, #303030, #1c1c1c);
+            color: #fff;
+        }
+        .services {
+            padding: 4rem 0;
+        }
+        .services-icon {
+            font-size: 3rem;
+            color: #3273dc;
+        }
+        .clients-section, .about-section {
+            background: #f9f9f9;
+            padding: 4rem 0;
+        }
+        .footer {
+            background: #303030;
+            color: #ddd;
+            padding: 2rem 0;
+        }
+    </style>
+    <script src="public/assets/js/jeu.js"></script>
+</head>
+<body>
+<!-- Barre de navigation -->
+<nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="index.html">
+            <strong>DataCorp</strong>
+        </a>
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasic">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+
+    <div id="navbarBasic" class="navbar-menu">
+        <div class="navbar-start">
+            <a class="navbar-item" href="index.html">
+                Accueil
+            </a>
+            <a class="navbar-item" href="dashboard.html">
+                Dashboard
+            </a>
+
+            <!-- Menu déroulant pour Étapes -->
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a class="navbar-link">
+                    Étapes
+                </a>
+                <div class="navbar-dropdown">
+                    <a class="navbar-item" href="etape1.html">
+                        1 Identification des suspects
+                    </a>
+                    <a class="navbar-item" href="etape2.html">
+                        2 Réduction des suspects
+                    </a>
+                    <a class="navbar-item" href="etape3.html">
+                        3 Détermination du coupable
+                    </a>
+                </div>
+            </div>
+
+
+
+            <!-- add logout -->
+            <a class="navbar-item" href="insert-code.html">
+                Entrer un code
+            </a>
+
+            <!-- add logout -->
+            <a class="navbar-item" style="margin-left: 50px; color: lightcoral" href="insert-code.html" data-reset>
+                Reset
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Menu burger
+    document.addEventListener('DOMContentLoaded', () => {
+        const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+        $navbarBurgers.forEach(el => {
+            el.addEventListener('click', () => {
+                const target = el.dataset.target;
+                const $target = document.getElementById(target);
+                el.classList.toggle('is-active');
+                $target.classList.toggle('is-active');
+            });
+        });
+    });
+</script>
+
+<style>
+    #teamlink:hover {
+        background-color: snow;
+    }
+</style>
+
+<!-- Section Héro avec image de fond -->
+<section class="hero is-dark is-bold" style="background-image: url('public/assets/img/datacorp.webp'); background-size: cover; background-position: center; height: 600px">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <h1 class="title">Data Corp</h1>
+            <p class="subtitle">L'innovation au cœur de la technologie</p>
+            <p>Imaginer demain avec des solutions de pointe en IA, Big Data et cybersécurité.</p>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- Section Services -->
+<section class="services section">
+    <div class="container">
+        <!-- titre centrée de la section -->
+        <div class="has-text-centered" id="teamlink">
+            <a href="site-personnel.html">
+                <h2 class="title is-4">Découvrez l'équipe DataCorp</h2>
+            </a>
+            <p>Les membres clés, tous les jours présents pour vous</p>
+        </div>
+
+
+        <div class="columns is-multiline is-centered">
+            <div class="column is-one-quarter has-text-centered">
+                <span class="icon services-icon"><i class="fas fa-brain"></i></span>
+                <h2 class="title is-5">Intelligence Artificielle</h2>
+                <p>Nous révolutionnons les entreprises avec des solutions d'IA sur mesure pour améliorer la prise de décision.</p>
+            </div>
+            <div class="column is-one-quarter has-text-centered">
+                <span class="icon services-icon"><i class="fas fa-chart-line"></i></span>
+                <h2 class="title is-5">Analyse de Big Data</h2>
+                <p>Décidez en temps réel grâce à des analyses prédictives et au traitement des données.</p>
+            </div>
+            <div class="column is-one-quarter has-text-centered">
+                <span class="icon services-icon"><i class="fas fa-lock"></i></span>
+                <h2 class="title is-5">Cybersécurité</h2>
+                <p>Protéger les informations sensibles avec des mesures de sécurité avancées et un suivi constant.</p>
+            </div>
+            <div class="column is-one-quarter has-text-centered">
+                <span class="icon services-icon"><i class="fas fa-network-wired"></i></span>
+                <h2 class="title is-5">Solutions Cloud</h2>
+                <p>Des infrastructures cloud évolutives et sécurisées pour répondre aux besoins des entreprises modernes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section Présentation -->
+<section class="about-section section">
+    <div class="container has-text-centered">
+        <h2 class="title is-4">À propos de Data Corp</h2>
+        <p>Data Corp est un leader mondial dans les solutions technologiques qui permettent aux entreprises d'innover et de prospérer dans un monde numérique. Avec une expertise en intelligence artificielle, analyse de données, cybersécurité et solutions cloud, nous nous engageons à offrir l'excellence et à favoriser la transformation de nos clients dans divers secteurs.</p>
+    </div>
+</section>
+
+<!-- Pied de page -->
+<footer class="footer has-text-centered">
+    <div class="container">
+        <p>&copy; 2024 Data Corp. Tous droits réservés.</p>
+        <a href="#">Nous contacter</a> | <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a>
+    </div>
+</footer>
+
+<!-- Font Awesome pour les icônes -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+
+
+<footer class="footer">
+    <div class="content has-text-centered">
+        <p>&copy; 2024 <a href="https://etsik.com" target="_blank">etsik</a> -
+            Investigation Data Corp | Serious Game Éducatif | Tous droits réservés.
+            <a href="https://www.linkedin.com/in/sandyrazafitrimo/" target="_blank">Sandy Razafitrimo</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>

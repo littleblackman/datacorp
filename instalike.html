@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Corp - Innovation et Technologies d'Avenir</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .hero.is-dark {
+            background: linear-gradient(120deg, #303030, #1c1c1c);
+            color: #fff;
+        }
+        .services {
+            padding: 4rem 0;
+        }
+        .services-icon {
+            font-size: 3rem;
+            color: #3273dc;
+        }
+        .clients-section, .about-section {
+            background: #f9f9f9;
+            padding: 4rem 0;
+        }
+        .footer {
+            background: #303030;
+            color: #ddd;
+            padding: 2rem 0;
+        }
+    </style>
+    <script src="public/assets/js/jeu.js"></script>
+</head>
+<body>
+<!-- Barre de navigation -->
+<nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="index.html">
+            <strong>DataCorp</strong>
+        </a>
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasic">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+
+    <div id="navbarBasic" class="navbar-menu">
+        <div class="navbar-start">
+            <a class="navbar-item" href="index.html">
+                Accueil
+            </a>
+            <a class="navbar-item" href="dashboard.html">
+                Dashboard
+            </a>
+
+            <!-- Menu déroulant pour Étapes -->
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a class="navbar-link">
+                    Étapes
+                </a>
+                <div class="navbar-dropdown">
+                    <a class="navbar-item" href="etape1.html">
+                        1 Identification des suspects
+                    </a>
+                    <a class="navbar-item" href="etape2.html">
+                        2 Réduction des suspects
+                    </a>
+                    <a class="navbar-item" href="etape3.html">
+                        3 Détermination du coupable
+                    </a>
+                </div>
+            </div>
+
+
+
+            <!-- add logout -->
+            <a class="navbar-item" href="insert-code.html">
+                Entrer un code
+            </a>
+
+            <!-- add logout -->
+            <a class="navbar-item" style="margin-left: 50px; color: lightcoral" href="insert-code.html" data-reset>
+                Reset
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Menu burger
+    document.addEventListener('DOMContentLoaded', () => {
+        const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+        $navbarBurgers.forEach(el => {
+            el.addEventListener('click', () => {
+                const target = el.dataset.target;
+                const $target = document.getElementById(target);
+                el.classList.toggle('is-active');
+                $target.classList.toggle('is-active');
+            });
+        });
+    });
+</script>
+
+<style>
+    .container {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 2em;
+        margin-top: 20px;
+    }
+
+    .insta-feed {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .post {
+        background-color: #fff;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 20px;
+        width: 800px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .post-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 10px;
+    }
+
+    .post-image {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .post-title {
+        font-size: 1.25em;
+        margin: 0;
+        font-weight: bold;
+    }
+
+    .post-date {
+        font-size: 0.9em;
+        color: #888;
+    }
+
+    .post-description {
+        margin: 10px 0;
+        font-size: 1em;
+        background-color: darkblue;
+        color: white;
+        padding: 20px;
+    }
+
+    .post-likes {
+        font-size: 0.9em;
+        color: #555;
+    }
+
+    .post-comments {
+        margin-top: 15px;
+        border-top: 1px solid #eee;
+        padding-top: 10px;
+    }
+
+    .comment {
+        font-size: 0.9em;
+        color: #444;
+        margin-bottom: 5px;
+    }
+</style>
+
+<section class="section">
+    <div class="container">
+        <section class="hero is-dark is-bold" style="background-image: url('public/assets/img/datacorp.webp'); background-size: cover; background-position: center; height: 600px">
+            <div class="hero-body">
+                <div class="container has-text-centered">
+                    <h1 class="title">INSTA LIKE</h1>
+                </div>
+            </div>
+        </section>
+        <div class="insta-feed">
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/1.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Bienvenue en 2024 avec Data Corp !</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">240 likes</div>
+                        <p class="post-date">2024-01-05</p>
+                    </div>
+                    <p class="post-description">Nous sommes prêts pour une nouvelle année pleine d’innovations et de progrès ! Merci de nous accompagner dans cette aventure.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>tech_lover22</strong>: Hâte de voir ce que vous nous réservez cette année !</div>
+                                                    <div class="comment"><strong>future_fan</strong>: Bravo à toute l’équipe de Data Corp, continuez comme ça !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/2.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Retour sur 2023</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">180 likes</div>
+                        <p class="post-date">2024-01-12</p>
+                    </div>
+                    <p class="post-description">Un grand merci pour votre soutien tout au long de l’année passée ! Voici quelques-unes de nos réussites en 2023.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>retro_vibe</strong>: Félicitations pour vos progrès !</div>
+                                                    <div class="comment"><strong>daily_dreamer</strong>: Hâte de voir la suite !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/3.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nouveaux partenariats pour 2024</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">210 likes</div>
+                        <p class="post-date">2024-01-20</p>
+                    </div>
+                    <p class="post-description">Nous avons signé des accords avec plusieurs acteurs majeurs du secteur pour vous offrir des technologies de pointe.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>partner_fanatic</strong>: Impressionnant, Data Corp !</div>
+                                                    <div class="comment"><strong>innov8or</strong>: Des collaborations comme celles-là, c’est inspirant !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/4.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Merci pour vos retours !</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">190 likes</div>
+                        <p class="post-date">2024-01-28</p>
+                    </div>
+                    <p class="post-description">Vos retours nous aident à évoluer et à mieux répondre à vos besoins. Continuez à partager avec nous !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>happy_user90</strong>: Service client au top !</div>
+                                                    <div class="comment"><strong>feedback_hero</strong>: Votre réactivité est impressionnante, merci !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/5.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Bienvenue aux nouveaux membres de l’équipe</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">230 likes</div>
+                        <p class="post-date">2024-02-02</p>
+                    </div>
+                    <p class="post-description">Nous accueillons de nouveaux talents dans notre équipe pour améliorer encore la qualité de nos services.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>teamplayer</strong>: Bienvenue à eux !</div>
+                                                    <div class="comment"><strong>newbie_welcome</strong>: Super nouvelle, hâte de voir les résultats !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/6.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Vos suggestions sont importantes</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">220 likes</div>
+                        <p class="post-date">2024-02-08</p>
+                    </div>
+                    <p class="post-description">Nous écoutons vos suggestions pour continuer à évoluer ensemble. Merci pour vos idées et votre créativité !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>idea_genius</strong>: J’ai plein d’idées, comment vous les envoyer ?</div>
+                                                    <div class="comment"><strong>happy_helper</strong>: Merci pour cette ouverture d’esprit !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/7.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nouvelle mise à jour en cours !</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">260 likes</div>
+                        <p class="post-date">2024-02-15</p>
+                    </div>
+                    <p class="post-description">Nous travaillons sur une mise à jour pour améliorer votre expérience utilisateur. Stay tuned !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>update_fan</strong>: Hâte de découvrir les nouvelles fonctionnalités !</div>
+                                                    <div class="comment"><strong>loyal_customer</strong>: Vous êtes toujours à la pointe !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/8.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nos engagements pour la planète</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">310 likes</div>
+                        <p class="post-date">2024-02-18</p>
+                    </div>
+                    <p class="post-description">Chez Data Corp, nous mettons un point d’honneur à réduire notre empreinte écologique. Voici nos initiatives vertes pour 2024.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>eco_warrior</strong>: Merci de prendre soin de la planète !</div>
+                                                    <div class="comment"><strong>green_enthusiast</strong>: Super initiative, continuez !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/9.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nouveaux bureaux pour une nouvelle dynamique</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">200 likes</div>
+                        <p class="post-date">2024-02-25</p>
+                    </div>
+                    <p class="post-description">Nous avons déménagé dans de nouveaux locaux pour mieux servir nos clients et booster notre créativité.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>workspace_wanderer</strong>: Hâte de voir les photos !</div>
+                                                    <div class="comment"><strong>office_guru</strong>: Ça doit être inspirant d’y travailler !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/10.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Clôture d’un excellent mois de février</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">270 likes</div>
+                        <p class="post-date">2024-02-28</p>
+                    </div>
+                    <p class="post-description">Merci à tous pour votre soutien en ce début d’année. Ensemble, nous allons plus loin !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>supporter4life</strong>: Impressionné par vos progrès !</div>
+                                                    <div class="comment"><strong>user_since2022</strong>: Ça donne envie de vous suivre encore plus !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/11.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Problèmes temporaires</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">150 likes</div>
+                        <p class="post-date">2024-03-05</p>
+                    </div>
+                    <p class="post-description">Nous avons identifié des problèmes mineurs sur certains produits. Ils seront résolus sous peu, pas d’inquiétude !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>tech_guru</strong>: C’est quoi exactement le problème ? Ça manque de détails...</div>
+                                                    <div class="comment"><strong>worried_user</strong>: Mineurs ? Mon appareil est inutilisable !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/12.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Retour d’expérience</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">130 likes</div>
+                        <p class="post-date">2024-03-12</p>
+                    </div>
+                    <p class="post-description">Nous apprécions vos retours mais rassurez-vous, la qualité de nos produits reste notre priorité.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>annoyed_client</strong>: Pas rassurant ! Quels sont vos plans pour résoudre ça ?</div>
+                                                    <div class="comment"><strong>losttrust22</strong>: Vous parlez de priorité mais où sont les actions concrètes ?</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/13.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Des rumeurs infondées</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">110 likes</div>
+                        <p class="post-date">2024-03-20</p>
+                    </div>
+                    <p class="post-description">Ne vous laissez pas influencer par des informations non vérifiées qui circulent sur nos produits.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>truth_seeker</strong>: Vous démentissez, mais où est la preuve ?</div>
+                                                    <div class="comment"><strong>distrust_grows</strong>: Au lieu de rassurer, ça aggrave les doutes !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/14.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Petite maintenance en cours</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">95 likes</div>
+                        <p class="post-date">2024-04-01</p>
+                    </div>
+                    <p class="post-description">Nous procédons à des ajustements techniques qui pourront occasionner des ralentissements temporaires. Merci de votre patience !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>tech_frustrated</strong>: Ralentissements ou pannes ? Mon produit ne fonctionne plus du tout.</div>
+                                                    <div class="comment"><strong>patience_tired</strong>: Patience, ça fait un moment qu’on en parle.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/15.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nous restons à l’écoute</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">88 likes</div>
+                        <p class="post-date">2024-04-10</p>
+                    </div>
+                    <p class="post-description">N’oubliez pas que notre service client est disponible pour toute question ou assistance !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>no_help_found</strong>: Service client ? J’attends encore une réponse depuis des jours.</div>
+                                                    <div class="comment"><strong>feeling_ignored</strong>: Aucun retour concret, on ne se sent pas écouté.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/16.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Petits ajustements nécessaires</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">75 likes</div>
+                        <p class="post-date">2024-04-15</p>
+                    </div>
+                    <p class="post-description">Nos équipes travaillent pour rectifier certaines erreurs mineures dans nos produits.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>major_issues</strong>: Erreurs mineures ? Certains appareils sont inutilisables !</div>
+                                                    <div class="comment"><strong>confused_client</strong>: Comment justifiez-vous cette minimisation des problèmes ?</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/17.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nous avançons</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">68 likes</div>
+                        <p class="post-date">2024-04-22</p>
+                    </div>
+                    <p class="post-description">Malgré quelques retours négatifs, notre engagement qualité reste inchangé.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>doubtful_user</strong>: Quelques retours ? On dirait que c’est plus que ça.</div>
+                                                    <div class="comment"><strong>trust_diminished</strong>: Aucune empathie, c’est décevant.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/18.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nous restons transparents</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">59 likes</div>
+                        <p class="post-date">2024-04-29</p>
+                    </div>
+                    <p class="post-description">Data Corp ne cache rien, et nous vous assurons que tout est sous contrôle.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>skeptic_fan</strong>: Si tout était sous contrôle, pourquoi ces multiples pannes ?</div>
+                                                    <div class="comment"><strong>looking_for_truth</strong>: On dirait que vous fuyez les vrais problèmes.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/19.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Pas de raison de s’inquiéter</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">54 likes</div>
+                        <p class="post-date">2024-05-05</p>
+                    </div>
+                    <p class="post-description">Ne vous inquiétez pas, nos équipes gèrent la situation avec expertise.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>losing_patience</strong>: Depuis quand faut-il s’inquiéter pour que ça se règle ?</div>
+                                                    <div class="comment"><strong>questioning_expertise</strong>: Expertise ? C’est de l’ignorance de la situation !</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/20.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Écoute active</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">46 likes</div>
+                        <p class="post-date">2024-05-12</p>
+                    </div>
+                    <p class="post-description">Nous continuons d’écouter vos retours et nous agissons en conséquence.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>unheard_voice</strong>: Vraiment ? Car je ne vois rien de concret.</div>
+                                                    <div class="comment"><strong>ignored_again</strong>: Il faut plus que de l’écoute, il faut des actions.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/21.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Ralentissement temporaire</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">39 likes</div>
+                        <p class="post-date">2024-06-02</p>
+                    </div>
+                    <p class="post-description">Petite pause dans nos services pour mieux repartir ! Rassurez-vous, tout sera bientôt de retour à la normale.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>dissatisfied_user</strong>: Ça fait des mois que vous dites ça...</div>
+                                                    <div class="comment"><strong>losthope</strong>: Encore des promesses, mais jamais de résultats.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/22.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nos clients avant tout !</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">31 likes</div>
+                        <p class="post-date">2024-06-10</p>
+                    </div>
+                    <p class="post-description">Nous avons toujours mis nos clients en priorité. Vos retours sont essentiels à notre amélioration continue.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>truth_needed</strong>: Si on est votre priorité, pourquoi on se sent négligés ?</div>
+                                                    <div class="comment"><strong>angry_customer</strong>: On dirait que vous ne nous écoutez pas du tout.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/23.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Fiers de notre équipe</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">27 likes</div>
+                        <p class="post-date">2024-06-20</p>
+                    </div>
+                    <p class="post-description">Bravo à nos équipes qui redoublent d’efforts pour surmonter ces petites turbulences !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>frustrated_client</strong>: Petites turbulences ? Les produits ne fonctionnent pas !</div>
+                                                    <div class="comment"><strong>lost_trust</strong>: Peut-être que le problème vient de la direction, pas de l’équipe.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/24.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Communication à cœur ouvert</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">22 likes</div>
+                        <p class="post-date">2024-07-01</p>
+                    </div>
+                    <p class="post-description">Soyez assurés, Data Corp ne cache rien. Nous vous partageons tout, même dans les moments difficiles.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>skeptical_sam</strong>: Cacher ? Vous ne dites rien de concret.</div>
+                                                    <div class="comment"><strong>donttrust</strong>: Une &quot;communication ouverte&quot; qui ne répond pas aux vraies questions.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/25.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nouveaux horizons</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">19 likes</div>
+                        <p class="post-date">2024-07-10</p>
+                    </div>
+                    <p class="post-description">Les meilleurs jours de Data Corp sont devant nous. Continuez à nous soutenir !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>disappointed_joe</strong>: Peut-être que vous avez laissé derrière les clients ?</div>
+                                                    <div class="comment"><strong>sarcastic_user</strong>: Les meilleurs jours pour qui exactement ?</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/26.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Défendre notre réputation</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">15 likes</div>
+                        <p class="post-date">2024-07-15</p>
+                    </div>
+                    <p class="post-description">Nous nous battons chaque jour pour que Data Corp reste votre marque de confiance.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>frustrated_client</strong>: La confiance est morte depuis longtemps...</div>
+                                                    <div class="comment"><strong>no_reputation</strong>: Rien dans votre communication ne montre que vous comprenez la gravité.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/27.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Un rappel amical</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">13 likes</div>
+                        <p class="post-date">2024-07-25</p>
+                    </div>
+                    <p class="post-description">Nous comprenons vos préoccupations, mais Data Corp est en phase de renouvellement.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>suspicious_amy</strong>: Renouvellement ? Ou évasion des responsabilités ?</div>
+                                                    <div class="comment"><strong>losing_patience</strong>: On dirait plus une phase de déclin qu’un renouvellement.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/28.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nous prenons en charge</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">10 likes</div>
+                        <p class="post-date">2024-08-01</p>
+                    </div>
+                    <p class="post-description">Pas d’inquiétude, tous vos retours sont enregistrés et pris en compte !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>ignored_user</strong>: Ça fait des mois que rien ne change malgré nos retours...</div>
+                                                    <div class="comment"><strong>sickofemptypromises</strong>: Paroles, paroles, paroles... et zéro action.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/29.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Bientôt du nouveau</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">8 likes</div>
+                        <p class="post-date">2024-08-08</p>
+                    </div>
+                    <p class="post-description">Restez connectés, Data Corp est sur le point d’annoncer de grandes nouvelles !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>jaded_follower</strong>: Si c’est une autre excuse, gardez-la pour vous.</div>
+                                                    <div class="comment"><strong>zero_hope</strong>: Les &quot;grandes nouvelles&quot;, ce serait de résoudre les problèmes actuels.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/30.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Un moment de reconnaissance</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">6 likes</div>
+                        <p class="post-date">2024-08-15</p>
+                    </div>
+                    <p class="post-description">Merci à nos clients fidèles qui continuent de croire en nous. Data Corp ne vous décevra pas.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>once_fan</strong>: Trop tard pour parler de fidélité...</div>
+                                                    <div class="comment"><strong>loyalty_gone</strong>: Il reste des clients fidèles après tout ce bazar ?</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/31.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Tout va s’arranger !</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">5 likes</div>
+                        <p class="post-date">2024-09-05</p>
+                    </div>
+                    <p class="post-description">Pas d’inquiétude, nos équipes travaillent dur pour améliorer nos services. La patience est la clé !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>angry_customer</strong>: La patience ? Après tout ce chaos ?</div>
+                                                    <div class="comment"><strong>lost_trust</strong>: Vous êtes clairement déconnectés de la réalité...</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/32.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Rumeur vs réalité</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">4 likes</div>
+                        <p class="post-date">2024-09-12</p>
+                    </div>
+                    <p class="post-description">Les informations circulant actuellement sur Data Corp sont exagérées. La situation n’est pas aussi grave qu’on le prétend.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>disappointed_user</strong>: Exagérées ? Vous ignorez vos propres clients !</div>
+                                                    <div class="comment"><strong>truthplease</strong>: Des centaines de plaintes et vous appelez ça des rumeurs ?</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/33.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nouvelle stratégie</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">3 likes</div>
+                        <p class="post-date">2024-09-20</p>
+                    </div>
+                    <p class="post-description">Nous adoptons une nouvelle stratégie pour résoudre tous les problèmes. Donnez-nous du temps.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>nohope</strong>: À chaque message, c’est une nouvelle stratégie. Ridicule.</div>
+                                                    <div class="comment"><strong>fedup_user</strong>: La seule stratégie que vous avez, c’est de nous ignorer.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/34.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Réponse à nos détracteurs</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">2 likes</div>
+                        <p class="post-date">2024-09-30</p>
+                    </div>
+                    <p class="post-description">Data Corp ne se laissera pas décourager par ceux qui veulent nous nuire. Nous avons des projets solides pour l’avenir !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>angry_fan</strong>: Nous ne sommes pas vos &quot;détracteurs&quot;, mais vos clients mécontents !</div>
+                                                    <div class="comment"><strong>feelbetrayed</strong>: Vous nous traitez comme des ennemis maintenant ? C’est la pire réponse.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/35.webp" alt="" loading="lazy">
+                        <h2 class="post-title">La force de Data Corp</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">2 likes</div>
+                        <p class="post-date">2024-10-03</p>
+                    </div>
+                    <p class="post-description">Nous ne faiblissons pas ! Data Corp continuera à avancer coûte que coûte !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>disillusioned_client</strong>: Il serait peut-être temps de vous occuper de vos clients, non ?</div>
+                                                    <div class="comment"><strong>disgruntled_user</strong>: Si &quot;avancer&quot; signifie ignorer les plaintes, alors bravo.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/36.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nous restons debout</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">1 likes</div>
+                        <p class="post-date">2024-10-10</p>
+                    </div>
+                    <p class="post-description">Rien ne nous abattra, Data Corp reste solide face aux critiques.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>mocking_user</strong>: Vous êtes solide, mais vide de transparence.</div>
+                                                    <div class="comment"><strong>irritated_fan</strong>: Encore une façon de ne rien dire. Du vent.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/37.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nous nous relèverons</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">1 likes</div>
+                        <p class="post-date">2024-10-15</p>
+                    </div>
+                    <p class="post-description">Chaque épreuve renforce Data Corp. Vos retours nous permettent de progresser !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>fedup_alex</strong>: Des épreuves ? C’est votre faute si vous en êtes là.</div>
+                                                    <div class="comment"><strong>bitter_customer</strong>: Progresser ? Vous avez fait tout l’inverse depuis le début.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/38.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Nous restons unis !</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">1 likes</div>
+                        <p class="post-date">2024-10-20</p>
+                    </div>
+                    <p class="post-description">Data Corp est plus qu’une entreprise, c’est une famille ! Ensemble, nous irons loin !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>jaded_client</strong>: Vos clients font partie de la famille aussi, ou on est des intrus ?</div>
+                                                    <div class="comment"><strong>tired_user</strong>: La &quot;famille&quot; ne prendrait pas autant ses membres pour des idiots.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/39.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Notre avenir</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">0 likes</div>
+                        <p class="post-date">2024-10-25</p>
+                    </div>
+                    <p class="post-description">Rien n’entame notre détermination. Data Corp prépare des surprises pour l’avenir !</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>no_trust</strong>: L’avenir ? Peut-être devriez-vous sauver le présent d’abord.</div>
+                                                    <div class="comment"><strong>pessimist_paul</strong>: Encore un message vide. Des surprises, mais pas de solutions.</div>
+                                            </div>
+                </div>
+                            <div class="post">
+                    <div class="post-header">
+                        <img src="public/assets/img/instafeed/40.webp" alt="" loading="lazy">
+                        <h2 class="post-title">Merci à tous ceux qui restent</h2>
+                    </div>
+                    <div style="display: flex; justify-content: space-around">
+                        <div class="post-likes">0 likes</div>
+                        <p class="post-date">2024-10-30</p>
+                    </div>
+                    <p class="post-description">Nous remercions les rares fidèles qui continuent de croire en nous. Vos encouragements sont notre force.</p>
+                    <div class="post-comments">
+                                                    <div class="comment"><strong>mockingjay</strong>: &quot;Les rares fidèles&quot;... vous n’avez rien compris.</div>
+                                                    <div class="comment"><strong>truthseeker</strong>: C’est la fin de Data Corp, admettez-le.</div>
+                                            </div>
+                </div>
+                    </div>
+    </div>
+</section>
+
+
+<!-- Pied de page -->
+<footer class="footer has-text-centered">
+    <div class="container">
+        <p>&copy; 2024 Data Corp. Tous droits réservés.</p>
+        <a href="#">Nous contacter</a> | <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a>
+    </div>
+</footer>
+
+<!-- Font Awesome pour les icônes -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+
+
+<footer class="footer">
+    <div class="content has-text-centered">
+        <p>&copy; 2024 <a href="https://etsik.com" target="_blank">etsik</a> -
+            Investigation Data Corp | Serious Game Éducatif | Tous droits réservés.
+            <a href="https://www.linkedin.com/in/sandyrazafitrimo/" target="_blank">Sandy Razafitrimo</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>

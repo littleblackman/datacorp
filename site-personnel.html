@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="personnel">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Corp - Innovation et Technologies d'Avenir</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .hero.is-dark {
+            background: linear-gradient(120deg, #303030, #1c1c1c);
+            color: #fff;
+        }
+        .services {
+            padding: 4rem 0;
+        }
+        .services-icon {
+            font-size: 3rem;
+            color: #3273dc;
+        }
+        .clients-section, .about-section {
+            background: #f9f9f9;
+            padding: 4rem 0;
+        }
+        .footer {
+            background: #303030;
+            color: #ddd;
+            padding: 2rem 0;
+        }
+    </style>
+    <script src="public/assets/js/jeu.js"></script>
+</head>
+<body>
+<!-- Barre de navigation -->
+<nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="index.html">
+            <strong>DataCorp</strong>
+        </a>
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasic">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+
+    <div id="navbarBasic" class="navbar-menu">
+        <div class="navbar-start">
+            <a class="navbar-item" href="index.html">
+                Accueil
+            </a>
+            <a class="navbar-item" href="dashboard.html">
+                Dashboard
+            </a>
+
+            <!-- Menu déroulant pour Étapes -->
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a class="navbar-link">
+                    Étapes
+                </a>
+                <div class="navbar-dropdown">
+                    <a class="navbar-item" href="etape1.html">
+                        1 Identification des suspects
+                    </a>
+                    <a class="navbar-item" href="etape2.html">
+                        2 Réduction des suspects
+                    </a>
+                    <a class="navbar-item" href="etape3.html">
+                        3 Détermination du coupable
+                    </a>
+                </div>
+            </div>
+
+
+
+            <!-- add logout -->
+            <a class="navbar-item" href="insert-code.html">
+                Entrer un code
+            </a>
+
+            <!-- add logout -->
+            <a class="navbar-item" style="margin-left: 50px; color: lightcoral" href="insert-code.html" data-reset>
+                Reset
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Menu burger
+    document.addEventListener('DOMContentLoaded', () => {
+        const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+        $navbarBurgers.forEach(el => {
+            el.addEventListener('click', () => {
+                const target = el.dataset.target;
+                const $target = document.getElementById(target);
+                el.classList.toggle('is-active');
+                $target.classList.toggle('is-active');
+            });
+        });
+    });
+</script>
+
+<style>
+    img {
+        width: 469px!important;
+        height: 471px!important;
+    }
+</style>
+
+<section class="section">
+    <div class="container">
+        <div class="content has-text-centered">
+            <h1 class="title is-3">Personnel de Data Corp</h1>
+            <p class="subtitle is-5">Découvrez les membres clés de Data Corp, dont le PDG et les principaux responsables de l'entreprise.</p>
+        </div>
+
+        <div class="columns is-centered">
+            <div class="column is-4">
+                <div class="card">
+                    <div class="card-image">
+                        <figure>
+                            <img src="public/assets/img/personnel/leon_ksum.webp" alt="Photo du PDG Léon Ksum">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-4">Léon Ksum</p>
+                        <p class="subtitle is-6">PDG de Data Corp</p>
+                        <p>Visionnaire, il a mené l'entreprise vers de nombreux succès, mais ses récentes décisions stratégiques ont suscité des réactions mitigées au sein de l'entreprise.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="columns">
+            <div class="column is-4">
+                <div class="card">
+                    <div class="card-image">
+                        <figure>
+                            <img src="public/assets/img/personnel/alexandre_durand.webp" alt="Photo du Directeur Financier">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-4">Alexandre Durand</p>
+                        <p class="subtitle is-6">Directeur Financier</p>
+                        <p>En charge des finances, il gère les gros comptes de Data Corp et les investissements de l'entreprise, avec un accès privilégié aux ressources stratégiques.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-4">
+                <div class="card">
+                    <div class="card-image">
+                        <figure>
+                            <img src="public/assets/img/personnel/nadya_bouries.webp" alt="Photo du Responsable Marketing">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-4">Nadya Bouries</p>
+                        <p class="subtitle is-6">Responsable Marketing</p>
+                        <p>Chargée des campagnes de promotion et de la stratégie publicitaire de l’entreprise, elle travaille en étroite collaboration avec l’équipe communication.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-4">
+                <div class="card">
+                    <div class="card-image">
+                        <figure>
+                            <img src="public/assets/img/personnel/isabelle_lambert.webp" alt="Photo du Responsable RH">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-4">Isabelle Lambert</p>
+                        <p class="subtitle is-6">Responsable des Ressources Humaines</p>
+                        <p>Gestionnaire du personnel, elle veille au climat social de l’entreprise et a introduit de nouvelles politiques de bien-être pour les employés.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="columns">
+            <div class="column is-4">
+                <div class="card">
+                    <div class="card-image">
+                        <figure>
+                            <img src="public/assets/img/personnel/lucas_dupont.webp" alt="Photo du Chef IT">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-4">Lucas Dupont</p>
+                        <p class="subtitle is-6">Chef du département IT</p>
+                        <p>Responsable des infrastructures technologiques de Data Corp, il supervise les systèmes critiques et la sécurité des données.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-4">
+                <div class="card">
+                    <div class="card-image">
+                        <figure>
+                            <img src="public/assets/img/personnel/mathilde_ksum.webp" alt="Photo de l'Assistante Personnelle">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-4">Mathilde Ksum</p>
+                        <p class="subtitle is-6">Assistante Personnelle</p>
+                        <p>Confidente du PDG, elle l'accompagnait dans ses activités quotidiennes et disposait d'un accès privilégié aux décisions de l’entreprise.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-4">
+                <div class="card">
+                    <div class="card-image">
+                        <figure>
+                            <img src="public/assets/img/personnel/karim_sutter.webp" alt="Photo du Chef de Projet">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-4">Karim Sutter</p>
+                        <p class="subtitle is-6">Chef de Projet</p>
+                        <p>Dirige des projets clés en lien avec le développement de nouveaux produits, garantissant leur alignement avec les objectifs de Data Corp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="columns">
+            <div class="column is-4">
+                <div class="card">
+                    <div class="card-image">
+                        <figure>
+                            <img src="public/assets/img/personnel/mina_park.webp" alt="Photo de la Responsable de la Communication">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-4">Mina Park</p>
+                        <p class="subtitle is-6">Responsable de la Communication</p>
+                        <p>En charge de l'image de l'entreprise, elle a géré des crises d’image complexes pour préserver la réputation de Data Corp auprès des médias et du public.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-4">
+                <div class="card">
+                    <div class="card-image">
+                        <figure>
+                            <img src="public/assets/img/personnel/samy_fray.webp" alt="Photo de l'Agent Service Client">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-4">Samy Fray</p>
+                        <p class="subtitle is-6">Agent Service Client</p>
+                        <p>Point de contact direct pour les clients, il gère leurs retours et communique les besoins d’amélioration de produit aux équipes internes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-4">
+                <div class="card">
+                    <div class="card-image">
+                        <figure>
+                            <img src="public/assets/img/personnel/claire_dumont.webp" alt="Photo du Comptable">
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-4">Claire Dumont</p>
+                        <p class="subtitle is-6">Comptable</p>
+                        <p>En charge des comptes et du suivi budgétaire de Data Corp, elle assure une gestion rigoureuse des finances de l’entreprise.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Pied de page -->
+<footer class="footer has-text-centered">
+    <div class="container">
+        <p>&copy; 2024 Data Corp. Tous droits réservés.</p>
+        <a href="#">Nous contacter</a> | <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a>
+    </div>
+</footer>
+
+<!-- Font Awesome pour les icônes -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+
+
+<footer class="footer">
+    <div class="content has-text-centered">
+        <p>&copy; 2024 <a href="https://etsik.com" target="_blank">etsik</a> -
+            Investigation Data Corp | Serious Game Éducatif | Tous droits réservés.
+            <a href="https://www.linkedin.com/in/sandyrazafitrimo/" target="_blank">Sandy Razafitrimo</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>

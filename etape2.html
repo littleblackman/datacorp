@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr" data-etape="2">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Primary Meta Tags -->
+    <title>Dashboard Data Corp - Serious Game en Analyse de Données et Gestion de Crise</title>
+    <meta name="description" content="Participez à une enquête immersive chez Data Corp pour améliorer vos compétences en analyse de données, gestion de crise et stratégie de communication. Un serious game éducatif conçu pour les étudiants en MCO et NDRC.">
+    <meta name="author" content="Sandy Razafitrimo">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://littleblackman.github.io/datacorp/">
+    <meta property="og:title" content="Investigation Data Corp - Serious Game en Analyse de Données et Gestion de Crise">
+    <meta property="og:description" content="Découvrez un serious game éducatif où vous menez une enquête pour améliorer vos compétences en data et communication de crise.">
+    <meta property="og:image" content="https://littleblackman.github.io/datacorp/public/assets/img/datacorp.webp">
+    <meta property="og:site_name" content="Data Corp - ETSIK">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://littleblackman.github.io/datacorp/">
+    <meta property="twitter:title" content="Investigation Data Corp - Serious Game en Analyse de Données et Gestion de Crise">
+    <meta property="twitter:description" content="Participez à une enquête immersive pour développer vos compétences en analyse de données et en stratégie de communication.">
+    <meta property="twitter:image" content="https://littleblackman.github.io/datacorp/public/assets/img/datacorp.webp">
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://etsik.com/wp-content/uploads/2023/05/cropped-Logo_ETSIK_noir_simple_2-192x192.png" sizes="192x192" />
+
+    <!-- Author's LinkedIn Profile -->
+    <link rel="author" href="https://www.linkedin.com/in/sandyrazafitrimo/" title="Sandy Razafitrimo on LinkedIn">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css">
+
+    <script src="public/assets/js/jeu.js"></script>
+</head>
+<body>
+<!-- Barre de navigation -->
+<nav class="navbar is-dark" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <a class="navbar-item" href="index.html">
+            <strong>DataCorp</strong>
+        </a>
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasic">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+
+    <div id="navbarBasic" class="navbar-menu">
+        <div class="navbar-start">
+            <a class="navbar-item" href="index.html">
+                Accueil
+            </a>
+            <a class="navbar-item" href="dashboard.html">
+                Dashboard
+            </a>
+
+            <!-- Menu déroulant pour Étapes -->
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a class="navbar-link">
+                    Étapes
+                </a>
+                <div class="navbar-dropdown">
+                    <a class="navbar-item" href="etape1.html">
+                        1 Identification des suspects
+                    </a>
+                    <a class="navbar-item" href="etape2.html">
+                        2 Réduction des suspects
+                    </a>
+                    <a class="navbar-item" href="etape3.html">
+                        3 Détermination du coupable
+                    </a>
+                </div>
+            </div>
+
+
+
+            <!-- add logout -->
+            <a class="navbar-item" href="insert-code.html">
+                Entrer un code
+            </a>
+
+            <!-- add logout -->
+            <a class="navbar-item" style="margin-left: 50px; color: lightcoral" href="insert-code.html" data-reset>
+                Reset
+            </a>
+
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Menu burger
+    document.addEventListener('DOMContentLoaded', () => {
+        const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+        $navbarBurgers.forEach(el => {
+            el.addEventListener('click', () => {
+                const target = el.dataset.target;
+                const $target = document.getElementById(target);
+                el.classList.toggle('is-active');
+                $target.classList.toggle('is-active');
+            });
+        });
+    });
+</script>
+<!-- Modal de Connexion / Identification de l'équipe -->
+<div class="modal" id="loginModal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">Identification de l'Équipe</p>
+            <button class="delete" aria-label="close" onclick="closeModal()"></button>
+        </header>
+        <section class="modal-card-body">
+            <!-- Champs d'Identification de l'équipe -->
+            <div class="field">
+                <label class="label">Nom de l'équipe</label>
+                <div class="control">
+                    <input class="input" type="text" id="teamName" placeholder="Nom de l'équipe">
+                </div>
+            </div>
+            <div class="field">
+                <label class="label">Membres de l'équipe</label>
+                <div class="control">
+                    <input class="input" type="text" id="teamMembers" placeholder="Noms des membres (séparés par des virgules)">
+                </div>
+            </div>
+            <div class="field">
+                <label class="label">Nom de la session</label>
+                <div class="control">
+                    <input class="input" type="text" id="sessionName" placeholder="Nom de la session">
+                </div>
+            </div>
+        </section>
+        <footer class="modal-card-foot">
+            <button class="button is-success" onclick="registerTeam()">Enregistrer l'équipe</button>
+            <button class="button" onclick="closeModal()">Annuler</button>
+        </footer>
+    </div>
+</div>
+<section class="section">
+    <div class="container">
+        <!-- Titre de la page et description -->
+        <div class="content">
+            <h1 class="title is-3">2 Réduction des suspects</h1>
+            <p class="subtitle is-5">Affinez votre liste de suspects en validant leurs accès et compétences.</p>
+        </div>
+
+        <!-- La Mission -->
+        <div class="box">
+            <h2 class="title is-4">Mission</h2>
+            <p>Votre mission pour cette deuxième étape consiste à affiner l'enquête en réduisant la liste des <strong>3 suspects</strong> restants à seulement <strong>2 suspects principaux</strong> en exploitant les informations médicales et les analyses de laboratoire :</p>
+            <ul>
+                <li><strong>Vérification des compétences et accès</strong> : Consultez les dossiers RH et les rapports de laboratoire pour valider si chaque suspect a les compétences ou la formation requises pour manipuler le poison. Cette étape inclut la vérification des qualifications professionnelles et des protocoles de sécurité respectés par chaque suspect.</li>
+                <li><strong>Élimination d'un suspect incompatible</strong> : En analysant les informations médicales des suspects, éliminez un suspect en fonction du poison utilisé.</li>
+            </ul>
+        </div>
+
+
+        <!-- Instructions -->
+        <div class="box">
+            <h2 class="title is-4">Instructions</h2>
+            <p>Utilisez les techniques d’analyse Excel pour identifier les suspects compatibles :</p>
+            <ul>
+                <li><strong>Analyse des résultats de laboratoire</strong> : Utilisez des formules et des combinaisons de fonction pour vérifier la compatibilité des suspects avec les composants du poison.</li>
+                <li><strong>Filtrage médical</strong> : Employez des filtres pour isoler les individus avec des allergies ou restrictions, et éliminez les suspects incompatibles.</li>
+            </ul>
+        </div>
+
+        <!-- Sources / Indices -->
+        <div class="box">
+            <h2 class="title is-4">Sources</h2>
+            <p>Les fichiers suivants sont nécessaires pour cette étape de l’enquête :</p>
+            <ul>
+
+                 <li><a href="public/assets/data/Rapport_autopsie_medico-legale.pdf" target="_blank">Rapport d'autopsie (PDF)</a></li>
+                <li><a href="public/assets/data/Poisons_compositions_symptomes.xlsx" target="_blank">Retour Labo de la composition du poison possible (Excel)</a></li>
+                <li><a href="public/assets/data/Dossier_medical_RH.pdf" target="_blank">Dossier médical RH (PDF)</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="content has-text-centered">
+        <p>&copy; 2024 <a href="https://etsik.com" target="_blank">etsik</a> -
+            Investigation Data Corp | Serious Game Éducatif | Tous droits réservés.
+            <a href="https://www.linkedin.com/in/sandyrazafitrimo/" target="_blank">Sandy Razafitrimo</a>
+        </p>
+    </div>
+</footer>
+</body>
+</html>
